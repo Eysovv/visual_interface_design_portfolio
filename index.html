@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eyso van Voorthuizen — ontwerper / maker</title>
+<meta name="description" content="Portfolio van Eyso van Voorthuizen. Geen vaste stijl — elk vraagstuk een schone lei. De rode draad zit in het denken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECEAE3;
+    --paper-2:#E4E0D6;
+    --ink:#16120D;
+    --ink-soft:#3b362e;
+    --grey:#726C61;
+    --line:#D4CFC4;
+    --blue:#2A37D6;
+    --disp:'Space Grotesk',sans-serif;
+    --body:'Newsreader',Georgia,serif;
+    --mono:'Space Mono',ui-monospace,monospace;
+    --maxw:1140px;
+    --pad:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:clamp(17px,1.15vw,19px);line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  }
+  ::selection{background:var(--blue);color:var(--paper)}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+  /* top bar */
+  header.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar-in{display:flex;justify-content:space-between;align-items:center;height:58px}
+  .brand{font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+  nav.menu{display:flex;gap:clamp(14px,2.4vw,30px)}
+  nav.menu a{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding:4px 0;position:relative}
+  nav.menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--blue);transition:width .28s ease}
+  nav.menu a:hover::after,nav.menu a:focus-visible::after{width:100%}
+  @media(max-width:600px){nav.menu a.hide-sm{display:none}}
+
+  /* hero */
+  .hero{padding-top:clamp(72px,15vh,168px);padding-bottom:clamp(60px,12vh,128px)}
+  .hero h1{font-family:var(--disp);font-weight:500;font-size:clamp(2.2rem,6.6vw,5.2rem);line-height:1.02;letter-spacing:-.02em;max-width:17ch}
+  .hero h1 .swap{color:var(--blue);font-weight:700;white-space:nowrap}
+  .hero-sub{margin-top:36px;max-width:48ch;font-size:1.2rem;color:var(--ink-soft)}
+
+  /* section frame */
+  section.block{padding-top:clamp(70px,12vh,134px);padding-bottom:clamp(16px,3vh,30px);border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:clamp(36px,5vw,62px)}
+  .sec-head h2{font-family:var(--disp);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.018em}
+
+  /* visie */
+  .visie-grid{display:grid;grid-template-columns:1fr;gap:clamp(30px,5vw,58px)}
+  @media(min-width:880px){.visie-grid{grid-template-columns:1.6fr .85fr}}
+  .visie-body p{margin-bottom:1.2em;font-size:clamp(1.12rem,1.45vw,1.32rem);line-height:1.62;max-width:62ch}
+  .visie-body p .lead{font-style:italic}
+  .pull{font-family:var(--disp);font-weight:500;font-size:clamp(1.5rem,3.3vw,2.3rem);line-height:1.14;letter-spacing:-.015em;margin:.9em 0;text-wrap:balance}
+  .visie-aside{align-self:start}
+  @media(min-width:880px){.visie-aside{position:sticky;top:84px}}
+  .visie-aside .mark{border:1px solid var(--line);background:var(--paper-2);padding:26px;border-radius:2px}
+  .visie-aside img{width:112px;margin-bottom:18px;mix-blend-mode:multiply}
+  .visie-aside .who{font-family:var(--body);font-size:1rem;line-height:1.6;color:var(--ink-soft)}
+  .visie-aside .who b{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:10px}
+
+  /* werk */
+  .werk-note{max-width:60ch;color:var(--ink-soft);margin-bottom:clamp(28px,4vw,44px);font-size:1.12rem}
+  .proj{padding:clamp(34px,4.5vw,58px) 0;border-top:1px solid var(--line)}
+  .proj.media{display:grid;grid-template-columns:1fr;gap:clamp(26px,4vw,48px)}
+  @media(min-width:880px){
+    .proj.media{grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);align-items:start}
+    .proj.media.flip .proj-visual{order:-1}
+  }
+  .label{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);display:block;margin-bottom:16px}
+  .proj h3{font-family:var(--disp);font-weight:600;font-size:clamp(1.55rem,3.1vw,2.2rem);line-height:1.05;letter-spacing:-.018em}
+  .proj .q{font-family:var(--body);font-style:italic;font-size:1.16rem;margin:14px 0 16px;line-height:1.4;max-width:40ch}
+  .proj p.desc{max-width:52ch;color:var(--ink-soft);margin-bottom:22px}
+  .cta{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.76rem;font-weight:700;letter-spacing:.04em;text-decoration:none;color:var(--paper);background:var(--ink);padding:11px 16px;border-radius:2px;transition:background .2s ease}
+  .cta .arr{transition:transform .22s ease}
+  .cta:hover,.cta:focus-visible{background:var(--blue)}
+  .cta:hover .arr{transform:translateX(4px)}
+  .frame{border:1px solid var(--line);background:var(--paper-2);padding:10px;border-radius:2px;overflow:hidden}
+  .frame img{width:100%;border-radius:1px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .frame:hover img{transform:scale(1.015)}
+  .frame img+img{margin-top:10px}
+
+  /* maken */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+  .cell{position:relative;border:1px solid var(--line);background:var(--paper-2);border-radius:2px;overflow:hidden;aspect-ratio:3/4;display:block}
+  .cell img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .cell:hover img{transform:scale(1.05)}
+  .cell .lab{position:absolute;left:0;right:0;bottom:0;padding:12px;font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;color:var(--paper);background:linear-gradient(to top,rgba(10,8,6,.8),rgba(10,8,6,0));opacity:0;transition:opacity .28s ease}
+  .cell:hover .lab,.cell:focus-visible .lab{opacity:1}
+
+  /* footer */
+  footer.foot{border-top:1px solid var(--line);margin-top:clamp(72px,12vh,140px);padding:clamp(50px,8vh,92px) 0 60px}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+  .foot h2{font-family:var(--disp);font-weight:600;font-size:clamp(1.8rem,5vw,3.4rem);letter-spacing:-.02em;line-height:1.04;max-width:15ch}
+  .foot .links{font-family:var(--mono);font-size:.8rem;text-align:right}
+  .foot .links a{display:block;text-decoration:none;padding:5px 0}
+  .foot .links a span{border-bottom:1.5px solid transparent;transition:border-color .25s ease}
+  .foot .links a:hover span,.foot .links a:focus-visible span{border-color:var(--blue)}
+  .foot .fine{font-family:var(--mono);font-size:.66rem;color:var(--grey);margin-top:38px;letter-spacing:.04em}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .frame img,.cell img,.cta,.cta .arr{transition:none}
+  }
+  :focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:1px}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">Eyso van Voorthuizen</div>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="#werk">Werk</a>
+      <a href="#visie">Visie</a>
+      <a href="#maken" class="hide-sm">Maken</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <h1 class="rv">Ik heb geen huisstijl. Elk vraagstuk begint <span class="swap" id="swap">blanco</span>.</h1>
+  <p class="hero-sub rv">De rode draad in mijn werk is niet de vorm, maar hoe ik denk. Mijn signatuur zit in de afweging — niet in de afbeelding.</p>
+</section>
+
+<section class="block wrap" id="visie">
+  <div class="sec-head rv"><h2>Waar ik vandaan denk</h2></div>
+  <div class="visie-grid">
+    <div class="visie-body">
+      <p class="rv"><span class="lead">Ik geloof niet dat goed ontwerp begint bij regels — het begint bij een vraag.</span> Voor mij heeft elk vraagstuk een schone lei: ik probeer niet mijn handschrift op te leggen, maar te vinden wat dít probleem nodig heeft. Daarom zul je geen vaste stijl herkennen. De Golden Roast is warm en uitgesproken, Het Oog is donker en stil, een campagnebeeld schreeuwt in rood en zwart. Wat constant blijft is niet de vorm, maar de manier waarop ik denk.</p>
+
+      <div class="pull rv">Het mooiste ontwerp spreekt niet je gemak aan, maar je verbeelding.</div>
+
+      <p class="rv">Ontwerp is voor mij meer dan iets bruikbaar maken; het mag — het moet soms — iets voelbaar maken. Ik bewonder de helderheid van iemand als Dieter Rams, en ik snap waarom zijn terughoudendheid werkt: hij ontwerpt zo dat het product niet in de weg staat. Maar daar sla ik af. Ik ben bereid esthetiek, of juist anti-esthetiek, in te zetten om de verbeelding te raken — ook als dat tegen de zuivere functie in gaat. Niet omdat functie er niet toe doet, maar omdat een ontwerp dat alléén functioneert me te weinig zegt.</p>
+
+      <p class="rv">De eerlijke vraag is of die houding wel past bij interfaces. Een interface wil meestal soepel en bijna onzichtbaar zijn — je merkt 'm pas als het misgaat. Ik vraag me af of een interface die volledig wegvalt de gebruiker echt dient, of 'm alleen sneller maakt. Ik zoek naar schermen die efficiënt zijn én ruimte laten voor gevoel: een moment van ritme, een beeld dat blijft hangen, een interactie die iets met je dóét in plaats van alleen iets vóór je.</p>
+
+      <div class="pull rv">Frictieloos is niet hetzelfde als betekenisvol.</div>
+
+      <p class="rv">Ik benader het vak liever als maker dan als monteur. Een ontwerper die alleen voor het rendement werkt, wordt al snel een kunstenaar in een hokje — vakkundig, maar ingekaderd. Visueel ontwerp vormt niet alleen de gebruiker voor wie het bedoeld is, maar ook wat we als samenleving normaal gaan vinden. Niet voor niets ontwerp ik ook buiten het scherm: een getuft tapijt, kleren op de lasersnijder, een salontafel van tegel tot afwerking, eten dat ik zelf verbouw. Dat maken is geen hobby naast het ontwerpen — het ís mijn ontwerpen, en het herinnert me eraan dat vorm uiteindelijk de mens dient, en niet andersom.</p>
+    </div>
+    <aside class="visie-aside rv">
+      <div class="mark">
+        <img src="https://eysovv.github.io/Portfolio/images/eyso_illu.png" alt="Zelfgemaakte illustratie van Eyso">
+        <div class="who"><b>Hoe ik werk</b>Vanuit de vraag, niet de regel. Verbeelding boven gemak. En maken over disciplines heen — op het scherm en daarbuiten.</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="block wrap" id="werk">
+  <div class="sec-head rv"><h2>Vijf vragen, vijf antwoorden</h2></div>
+  <p class="werk-note rv">Elk project van de minor begon bij een eigen vraag en kreeg een eigen visuele wereld. Wat ze bindt is niet hoe ze eruitzien, maar hoe ik kijk — lees daarom eerst de vraag.</p>
+
+  <article class="proj media rv">
+    <div class="proj-meta">
+      <span class="label">Meesterproef</span>
+      <h3>Andere ouders gelukkig</h3>
+      <div class="q">Hoe laat je iemand een ongemakkelijk onderwerp niet alleen lézen, maar voelen?</div>
+      <p class="desc">Een scrollverhaal naar aanleiding van Hans Aarsmans column over Oekraïens draagmoederschap. De lezer komt langs lopende banden, een prijssticker als cursor en een wieg-spel: interacties die het onderwerp fysiek en oncomfortabel maken in plaats van het glad te strijken. Gebouwd in HTML, CSS en JavaScript, met eigen beeldbewerking en ruimtelijk geluid.</p>
+      <a class="cta" href="meesterproef/index.html" target="_blank" rel="noopener">Open het verhaal <span class="arr">&rarr;</span></a>
+    </div>
+    <div class="proj-visual">
+      <div class="frame">
+        <img src="assets/meesterproef-header.jpg" alt="Header van het scrollverhaal Andere ouders gelukkig" loading="lazy">
+        <img src="assets/meesterproef-detail.jpg" alt="Detail uit het interactieve verhaal" loading="lazy">
+      </div>
+    </div>
+  </article>
+
+  <article class="proj rv">
+    <span class="label">Interactie &amp; Beweging</span>
+    <h3>Het Oog</h3>
+    <div class="q">Wat doet beweging met betekenis?</div>
+    <p class="desc">Een zelfstandig, volledig in code gebouwd experiment waarin interactie en beweging het stuk dragen — geen statisch scherm dat je bekijkt, maar iets dat reageert terwijl je het gebruikt. Gemaakt met HTML, CSS en JavaScript.</p>
+    <a class="cta" href="het-oog/index.html" target="_blank" rel="noopener">Open het prototype <span class="arr">&rarr;</span></a>
+  </article>
+
+  <article class="proj media flip rv">
+    <div class="proj-meta">
+      <span class="label">Kleur &amp; Compositie</span>
+      <h3>The Golden Roast</h3>
+      <div class="q">Hoe dragen kleur en compositie een merk én een gevoel?</div>
+      <p class="desc">Een fictief koffiemerk, uitgewerkt van moodboard naar twee paletten, een landingspagina in dagmodus en een dashboard in nachtmodus met een zelfgebouwde smaak-radar. De vibe shift van dag naar nacht stuurt de hele beleving: warm en uitnodigend overdag, rustig en luxe in het donker. Kleuren onderbouwd vanuit kleurpsychologie, hiërarchie en toegankelijkheid. Gemaakt in Figma.</p>
+    </div>
+    <div class="proj-visual">
+      <div class="frame">
+        <img src="assets/golden-roast-dashboard.jpg" alt="Dashboard van The Golden Roast in nachtmodus met smaak-radar" loading="lazy">
+        <img src="assets/golden-roast-overview.jpg" alt="Overzicht van moodboard, paletten en schermen" loading="lazy">
+      </div>
+    </div>
+  </article>
+
+  <article class="proj rv">
+    <span class="label">Typografie</span>
+    <h3>ITC Benguiat</h3>
+    <div class="q">Hoe laat je één lettertype z'n eigen verhaal vertellen?</div>
+    <p class="desc">Een in code gebouwd specimen rond ITC Benguiat: de anatomie van de letter, de typografische schaal, een live type-tester en de échte toepassingen in het wild — van Stranger Things tot Pulp Fiction. Eén font, volledig uitgepeld. Gemaakt met HTML, CSS en JavaScript.</p>
+    <a class="cta" href="typografie/index.html" target="_blank" rel="noopener">Open het specimen <span class="arr">&rarr;</span></a>
+  </article>
+
+  <article class="proj media rv">
+    <div class="proj-meta">
+      <span class="label">Beeldtaal</span>
+      <h3>Fast fashion, fast vergeten</h3>
+      <div class="q">Hoe maak je een abstract probleem in één beeld voelbaar?</div>
+      <p class="desc">Een campagnebeeld over wegwerpmode. De "ten minste houdbaar tot"-datum van een bederfelijk product wordt op een wit T-shirt geplakt: kleding met een houdbaarheidsdatum. Eén visuele metafoor die fast fashion behandelt als iets dat letterlijk over de datum gaat — de gevolgen niet.</p>
+    </div>
+    <div class="proj-visual">
+      <div class="frame">
+        <img src="assets/beeldtaal-fast-fashion.jpg" alt="Campagneposter: Fast fashion, fast vergeten" loading="lazy">
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="block wrap" id="maken">
+  <div class="sec-head rv"><h2>Buiten het scherm</h2></div>
+  <p class="werk-note rv">Ontwerpen stopt voor mij niet bij het scherm. Ik daag mezelf uit over media heen — textiel, kleding, beeld, film. Dezelfde nieuwsgierigheid, ander materiaal.</p>
+  <div class="grid">
+    <a class="cell" href="https://eysovv.github.io/Portfolio/images/tapijt.jpg" target="_blank" rel="noopener">
+      <img src="https://eysovv.github.io/Portfolio/images/tapijt.jpg" alt="Zelfontworpen getuft tapijt" loading="lazy"><span class="lab">Getuft tapijt — Tuftgun op gespannen doek</span></a>
+    <a class="cell" href="https://eysovv.github.io/Portfolio/images/broek.gif" target="_blank" rel="noopener">
+      <img src="https://eysovv.github.io/Portfolio/images/broek.gif" alt="Eigen design op denim met lasersnijder" loading="lazy"><span class="lab">Denim met de lasersnijder</span></a>
+    <a class="cell" href="https://eysovv.github.io/Portfolio/images/tekening1.png" target="_blank" rel="noopener">
+      <img src="https://eysovv.github.io/Portfolio/images/tekening1.png" alt="Tekening in ruwe stijl" loading="lazy"><span class="lab">Tekenen — gezichten &amp; expressie</span></a>
+    <a class="cell" href="https://eysovv.github.io/Portfolio/images/edit1.gif" target="_blank" rel="noopener">
+      <img src="https://eysovv.github.io/Portfolio/images/edit1.gif" alt="Filmedit" loading="lazy"><span class="lab">Film &amp; montage</span></a>
+    <a class="cell" href="https://eysovv.github.io/Portfolio/images/darkillu.png" target="_blank" rel="noopener">
+      <img src="https://eysovv.github.io/Portfolio/images/darkillu.png" alt="Experiment met vormgevingsstijl" loading="lazy"><span class="lab">Spelen met vormgevingsstijlen</span></a>
+    <a class="cell" href="https://eysovv.github.io/Portfolio/images/max.jpg" target="_blank" rel="noopener">
+      <img src="https://eysovv.github.io/Portfolio/images/max.jpg" alt="Analoge fotografie" loading="lazy"><span class="lab">Analoge fotografie</span></a>
+  </div>
+</section>
+
+<footer class="foot" id="contact">
+  <div class="wrap foot-grid">
+    <h2>Laten we iets maken dat blijft hangen.</h2>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/eyso-van-voorthuizen-000068250/" target="_blank" rel="noopener"><span>LinkedIn &rarr;</span></a>
+      <a href="https://github.com/Eysovv" target="_blank" rel="noopener"><span>GitHub &rarr;</span></a>
+    </div>
+  </div>
+  <div class="wrap"><div class="fine">&copy; <span id="yr"></span> Eyso van Voorthuizen — alles zelf ontworpen &amp; gemaakt.</div></div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  (function(){
+    var el=document.getElementById('swap'); if(!el) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var words=['blanco','warm','donker','rood-zwart','stil','nieuw'],i=0;
+    setInterval(function(){
+      i=(i+1)%words.length; el.style.transition='opacity .25s ease'; el.style.opacity='0';
+      setTimeout(function(){ el.textContent=words[i]; el.style.opacity='1'; },260);
+    },2400);
+  })();
+  (function(){
+    var els=document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+</body>
+</html>
